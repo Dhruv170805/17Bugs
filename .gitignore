@@ -1,0 +1,40 @@
+# 17 Bugs — Offline-First Security & Build Ignores
+
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+
+# Local 17 Bugs State, Memory, Snapshots & Trained Weights
+.17bugs/
+training/adapters/
+training/data/*.jsonl
+ml/data/staging/
+*.gguf
+*.safetensors
+
+# Rust Build Artifacts
+target/
+
+# Python Virtual Envs & Caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Node / Web / Future Tauri Artifacts
+node_modules/
+dist/
+.next/
+.turbo/
+
+# Logs & OS Metadata
+*.log
+.DS_Store
+Thumbs.db
