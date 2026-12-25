@@ -1,0 +1,15 @@
+[package]
+name = "bugs17-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Deterministic core library for 17 Bugs: SHA-256, sandbox, secret/injection scanner, and offline intent normalization."
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"

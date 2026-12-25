@@ -2,9 +2,22 @@
 
 All notable changes to **17 Bugs** follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [0.1.0-m1-day1] - 2026-12-25
+
+### Added
+
+- Initialized standalone `17Bugs` Rust Cargo workspace (`Cargo.toml`, `Cargo.lock`) with `#![forbid(unsafe_code)]`, `clippy::unwrap_used = "deny"`, and `clippy::expect_used = "deny"`.
+- Implemented `crates/bugs17-core`: `error.rs`, `hash.rs` (SHA-256 + canonical JSON), `sandbox.rs` (path/symlink escape blocker), `scanner.rs` (secret/injection rules), and `intent.rs` (Damerau-Levenshtein + backtick-shielded personal lexicon normalizer).
+- Fixed `clippy::lint-groups-priority` in `Cargo.toml` (`all = { level = "warn", priority = -1 }`).
+
+### Verified
+
+- `cargo check --workspace && cargo clippy --all-targets -- -D warnings && cargo test --workspace` — **exit `0` (8/8 tests passed)**.
+
 ## [0.1.0-plan] - 2026-12-25
 
 ### Added
+
 - Complete 4-phase engineering documentation suite (`docs/01-planning/` through `docs/07-decisions/`).
 - Verified Apple M4 (16 GB RAM), `rustc 1.95.0`, `Python 3.13.12`, and `uv` toolchain inventory.
 - Full 7-stage lifecycle specification: Problem Statement → Design/UI-UX → 10-Lens Devil Council → Deterministic Code → Proof Gate → Deploy & Rollback → Monitoring & Self-Learning.
